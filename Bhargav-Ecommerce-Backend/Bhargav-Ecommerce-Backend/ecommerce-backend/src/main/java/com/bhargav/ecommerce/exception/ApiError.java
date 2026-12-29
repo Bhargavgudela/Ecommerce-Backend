@@ -9,4 +9,20 @@ public record ApiError(
         String error,
         String message,
         Map<String, String> validationErrors
-) {}
+) {
+
+    public static ApiError of(
+            int status,
+            String error,
+            String message,
+            Map<String, String> validationErrors) {
+
+        return new ApiError(
+                LocalDateTime.now(),
+                status,
+                error,
+                message,
+                validationErrors
+        );
+    }
+}
