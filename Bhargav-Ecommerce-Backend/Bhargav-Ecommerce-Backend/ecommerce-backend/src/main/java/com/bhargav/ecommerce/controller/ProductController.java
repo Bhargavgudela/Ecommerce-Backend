@@ -23,7 +23,7 @@ public class ProductController {
         this.productService = productService;
     }
 
-    // Create a new product
+    
     @PostMapping
     public ResponseEntity<Product> createProduct(
             @Valid @RequestBody ProductRequest request) {
@@ -35,7 +35,7 @@ public class ProductController {
                 .body(product);
     }
 
-    // Retrieve products with pagination and sorting
+    
     @GetMapping
     public ResponseEntity<Page<Product>> getAllProducts(
             @RequestParam(defaultValue = "0") int page,
@@ -55,7 +55,7 @@ public class ProductController {
         return ResponseEntity.ok(products);
     }
 
-    // Search products by title or category
+    
     @GetMapping("/search")
     public ResponseEntity<Page<Product>> searchProducts(
             @RequestParam String keyword,
@@ -79,7 +79,7 @@ public class ProductController {
         return ResponseEntity.ok(results);
     }
 
-    // Retrieve a product by ID
+
     @GetMapping("/{id}")
     public ResponseEntity<Product> getProductById(
             @PathVariable Long id) {
@@ -92,7 +92,7 @@ public class ProductController {
         return ResponseEntity.ok(productService.getById(id));
     }
 
-    // Update an existing product
+    
     @PutMapping("/{id}")
     public ResponseEntity<Product> updateProduct(
             @PathVariable Long id,
@@ -108,7 +108,7 @@ public class ProductController {
         return ResponseEntity.ok(updatedProduct);
     }
 
-    // Delete a product
+    
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteProduct(
             @PathVariable Long id) {
@@ -123,7 +123,7 @@ public class ProductController {
         return ResponseEntity.noContent().build();
     }
 
-    // Common pagination validation
+    
     private void validatePagination(int page, int size) {
 
         if (page < 0) {
