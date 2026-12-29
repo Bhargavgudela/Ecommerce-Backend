@@ -6,27 +6,18 @@ Project Highlights
 
 - Create, view, update, and delete products.
 - Search products by title and category.
-- Search products by title or category without case sensitivity.
+- Case-insensitive product search.
 - Filter products by price range and maximum price.
 - Paginated product listing with sorting.
 - Integrate with the external FakeStore API.
 - Input validation using Jakarta Bean Validation.
 - Centralized exception handling with structured API error responses.
 - MySQL database integration.
-- H2 in-memory database support for development and testing.
+- H2 in-memory database support.
 
 Technology Stack
 
-- Java 17
-- Spring Boot 3.4.2
-- Spring Web
-- Spring Data JPA
-- Hibernate
-- Jakarta Bean Validation
-- MySQL 8
-- H2 Database
-- Maven
-- Postman
+Java 17 · Spring Boot 3.4.2 · Spring Web · Spring Data JPA · Hibernate · Jakarta Bean Validation · Maven · MySQL 8 · H2 · Postman
 
 Requirements
 
@@ -37,25 +28,19 @@ Requirements
 
 Run with H2 Database
 
-From the project root directory, execute:
+Execute:
 
 mvn spring-boot:run -Dspring-boot.run.profiles=h2
 
-H2 Console:
+H2 Console: "http://localhost:8080/h2-console"
 
-http://localhost:8080/h2-console
-
-JDBC URL:
-
-jdbc:h2:mem:ecommerce_db
+JDBC URL: "jdbc:h2:mem:ecommerce_db"
 
 Username: "sa"
 
 Password: Leave blank.
 
 Run with MySQL Database
-
-Create the "ecommerce_db" database or allow the application to create it.
 
 Configure the following environment variables:
 
@@ -68,9 +53,7 @@ Start the application:
 
 mvn spring-boot:run
 
-Application URL:
-
-http://localhost:8080
+Application URL: "http://localhost:8080"
 
 REST API Endpoints
 
@@ -127,40 +110,7 @@ Validation errors return field-specific messages in the API response.
 
 Run Tests
 
-Execute:
-
 mvn test
-
-Project Structure
-
-Bhargav-Ecommerce-Backend/
-│
-├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   │   └── com/
-│   │   │       └── bhargav/
-│   │   │           └── ecommerce/
-│   │   │               ├── client/
-│   │   │               ├── controller/
-│   │   │               ├── dto/
-│   │   │               ├── entity/
-│   │   │               ├── exception/
-│   │   │               ├── repository/
-│   │   │               ├── service/
-│   │   │               └── EcommerceBackendApplication.java
-│   │   │
-│   │   └── resources/
-│   │       ├── application.properties
-│   │       ├── application-mysql.properties
-│   │       └── application-h2.properties
-│   │
-│   └── test/
-│       └── java/
-│
-├── postman/
-├── pom.xml
-└── README.md
 
 Important Notes
 
