@@ -1,7 +1,9 @@
+
 {
   "info": {
-    "name": "Bhargav - E-Commerce API",
-    "_postman_id": "bhargav-ecommerce-backend-local",
+    "name": "Bhargav - E-Commerce REST API",
+    "_postman_id": "bhargav-ecommerce-rest-api",
+    "description": "Postman collection for testing Bhargav's Spring Boot E-Commerce application.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -12,14 +14,19 @@
     {
       "key": "productId",
       "value": "1"
+    },
+    {
+      "key": "searchKeyword",
+      "value": "electronics"
     }
   ],
   "item": [
     {
-      "name": "Local Product CRUD",
+      "name": "01 - Product Management",
+      "description": "Manage products stored in the local database.",
       "item": [
         {
-          "name": "Create Product",
+          "name": "Add New Product",
           "request": {
             "method": "POST",
             "header": [
@@ -30,27 +37,59 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Wireless Headphones\",\n  \"price\": 1499.0,\n  \"description\": \"Bluetooth headphones with a comfortable fit.\",\n  \"category\": \"electronics\",\n  \"image\": \"https://example.com/headphones.jpg\"\n}"
+              "raw": "{\n  \"title\": \"Smart Watch\",\n  \"price\": 2499.00,\n  \"description\": \"Fitness tracking smart watch with Bluetooth connectivity.\",\n  \"category\": \"electronics\",\n  \"image\": \"https://example.com/watch.jpg\"\n}"
             },
             "url": "{{baseUrl}}/api/products"
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Product created successfully', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "if ([200, 201].includes(pm.response.code)) {",
+                  "    const response = pm.response.json();",
+                  "    if (response.id) {",
+                  "        pm.collectionVariables.set('productId', response.id);",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
         },
         {
-          "name": "Get All Products - Page 0",
+          "name": "View All Products",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/products?page=0&size=10"
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Products API responds successfully', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
         },
         {
-          "name": "Get Product By ID",
+          "name": "Find Product By ID",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/products/{{productId}}"
           }
         },
         {
-          "name": "Update Product",
+          "name": "Modify Existing Product",
           "request": {
             "method": "PUT",
             "header": [
@@ -61,13 +100,13 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Updated Headphones\",\n  \"price\": 1599.0,\n  \"description\": \"Updated product description.\",\n  \"category\": \"electronics\",\n  \"image\": \"https://example.com/updated.jpg\"\n}"
+              "raw": "{\n  \"title\": \"Premium Smart Watch\",\n  \"price\": 2999.00,\n  \"description\": \"Updated smart watch with advanced fitness features.\",\n  \"category\": \"electronics\",\n  \"image\": \"https://example.com/premium-watch.jpg\"\n}"
             },
             "url": "{{baseUrl}}/api/products/{{productId}}"
           }
         },
         {
-          "name": "Delete Product",
+          "name": "Remove Product",
           "request": {
             "method": "DELETE",
             "url": "{{baseUrl}}/api/products/{{productId}}"
@@ -76,17 +115,43 @@
       ]
     },
     {
-      "name": "FakeStore API",
+      "name": "02 - Product Search",
       "item": [
         {
-          "name": "Get External Products",
+          "name": "Search By Keyword",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products/search?keyword={{searchKeyword}}&page=0&size=10"
+          }
+        },
+        {
+          "name": "Search By Product Name",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products/search?keyword=watch&page=0&size=5"
+          }
+        },
+        {
+          "name": "Get Products Sorted By Price",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?page=0&size=5&sortBy=price&direction=desc"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - FakeStore Integration",
+      "item": [
+        {
+          "name": "Fetch All External Products",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/fakestore/products"
           }
         },
         {
-          "name": "Get External Product By ID",
+          "name": "Fetch External Product Details",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/fakestore/products/1"
@@ -95,11 +160,29 @@
       ]
     },
     {
-      "name": "Search Products",
-      "request": {
-        "method": "GET",
-        "url": "{{baseUrl}}/api/products/search?keyword=electronics&page=0&size=10"
-      }
+      "name": "04 - Error Handling",
+      "item": [
+        {
+          "name": "Get Non-Existing Product",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Non-existing product returns 404', function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
